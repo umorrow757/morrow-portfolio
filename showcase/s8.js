@@ -181,7 +181,7 @@ function draw(focus) {
   ui.leg.replaceChildren(
     h('span', { text: `${MEAS[S.m][0]} per region:` }),
     h('span', null, h('i', { class: 'z' }), '0'),
-    RAMP.map((c, k) => h('span', null, h('i', { style: `--c:${c}` }),
+    ...RAMP.map((c, k) => h('span', null, h('i', { style: `--c:${c}` }),
       step === 1 ? num(k + 1) : `${num(k * step + 1)} to ${num((k + 1) * step)}`)));
 
   // L: ranked ladder. Bar segments follow TYPES order and colors, the same as the wedges.
