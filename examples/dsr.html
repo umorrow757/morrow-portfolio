@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Worked example: DSR daily tip allocation (sample) | Jenna Morrow</title>
+<meta name="description" content="A worked example of a daily sales report (DSR) tip allocation at the real level of detail: day inputs, roster, allocation, verification, reconciliation and per-person statements. Fictional venue and staff; sample data only.">
+<style>
+:root{--bg:#070B14;--panel:#0D1524;--panel2:#0A111F;--line:#1E293B;--line2:#273449;--ink:#F1F5F9;--mut:#94A3B8;--dim:#64748B;
+--rose:#E8B4A0;--rose2:#B76E79;--ok:#34D399;--warn:#FBBF24;--cyan:#22D3EE;
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.5 var(--sans);
+background-image:radial-gradient(56rem 34rem at 8% 0,rgba(183,110,121,.16),transparent 62%),radial-gradient(44rem 30rem at 100% 10%,rgba(183,110,121,.10),transparent 62%);background-repeat:no-repeat}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:78rem;margin-inline:auto;padding:16px clamp(10px,3vw,28px) 48px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.textlink{display:inline-flex;align-items:center;min-height:44px;color:var(--rose);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.mock{padding:3px 8px;border:1px solid var(--dim);border-radius:6px;font:600 11px/1.6 var(--mono);letter-spacing:.12em;color:var(--ink)}
+.console{border:1px solid var(--line2);border-radius:14px;background:var(--panel2);overflow:hidden}
+.chead{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;padding:16px 20px;border-bottom:1px solid var(--line2);background:var(--panel)}
+.chead h1{font-size:1.3rem;line-height:1.25}
+.chead .sub{color:var(--mut);font-size:.9rem}
+.status{margin-left:auto;font:600 .8rem var(--mono);letter-spacing:.06em;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:5px 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 26px;padding:10px 20px;border-bottom:1px solid var(--line);font-size:.86rem;color:var(--mut)}
+.meta b{color:var(--ink);font-weight:600}
+section{padding:16px 20px 6px;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font:600 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:4px}
+h2 .n{color:var(--dim)}
+.note{color:var(--mut);font-size:.88rem;margin-bottom:10px;max-width:62rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:12px}
+caption{text-align:left;font-weight:700;font-size:.9rem;padding-bottom:6px;color:var(--ink)}
+th{font:600 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:5px 8px;border-bottom:1px solid var(--line2)}
+td{padding:5px 8px;border-bottom:1px solid var(--line);color:#E2E8F0;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{border-top:2px solid var(--line2);border-bottom:0;font-weight:700;color:var(--ink)}
+.flag{font:700 .7rem var(--mono);color:#0B1120;background:var(--warn);border-radius:4px;padding:1px 5px}
+.chip{font:600 .72rem var(--mono);letter-spacing:.04em;border-radius:999px;padding:2px 9px;border:1px solid var(--ok);color:var(--ok);white-space:nowrap}
+.chip.warn{border-color:var(--warn);color:var(--warn)}
+td.tot{font-weight:700;color:var(--ink)}
+.diff{color:var(--warn);font-weight:700}
+.agree{color:var(--ok);font-weight:700}
+.fin{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:12px;margin:4px 0 14px}
+.fin div{border:1px solid var(--line2);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.fin .k{font:600 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.fin .v{font-size:1.35rem;font-weight:700;margin-top:2px}
+.foot{color:var(--dim);font-size:.84rem;padding:14px 20px 18px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="textlink" href="../work.html">&larr; Back to work history</a>
+    <span class="mock">SAMPLE / MOCK DATA</span>
+  </div>
+
+  <div class="console">
+    <div class="chead">
+      <div>
+        <h1>DSR &mdash; Daily Tip Allocation</h1>
+        <p class="sub">Worked example at working depth: inputs, roster, allocation, verification, reconciliation, statements.</p>
+      </div>
+      <span class="status">STATUS: FINALIZED</span>
+    </div>
+    <div class="meta">
+      <span>Venue: <b>Bayshore Golf &amp; Social Club (fictional)</b></span>
+      <span>Business day: <b>Saturday, Nov 15 (sample)</b></span>
+      <span>Run by: <b>Lead Admin</b></span>
+      <span>Cross-check: <b>Office Manager parallel run</b></span>
+      <span>Events: <b>2 (Bay 21&ndash;24 buyout; Lakeside reception)</b></span>
+    </div>
+
+    <section aria-labelledby="s1">
+      <h2 id="s1"><span class="n">01</span> Day inputs</h2>
+      <p class="note">Everything the allocation is allowed to use, pulled before a single tip dollar moves: sales by tender from the POS close-out, and the tip money separated into regular and event pools. Event tips never enter the regular pool.</p>
+      <div class="cols">
+        <table>
+          <caption>Sales by tender (POS close-out)</caption>
+          <tr><th>Tender</th><th class="num">Amount</th></tr>
+          <tr><td>Card</td><td class="num">$18,240.55</td></tr>
+          <tr><td>Cash</td><td class="num">$3,912.40</td></tr>
+          <tr><td>Event invoices (2 events)</td><td class="num">$6,480.00</td></tr>
+          <tr class="total"><td>Total sales</td><td class="num">$28,632.95</td></tr>
+        </table>
+        <table>
+          <caption>Tip inputs &rarr; pools</caption>
+          <tr><th>Input</th><th class="num">Amount</th><th>Goes to</th></tr>
+          <tr><td>Charged tips (card)</td><td class="num">$3,486.20</td><td>Split below</td></tr>
+          <tr><td>&nbsp;&nbsp;of which event-attributed</td><td class="num">$410.00</td><td>Event pool</td></tr>
+          <tr><td>Cash tips declared</td><td class="num">$612.00</td><td>Regular pool</td></tr>
+          <tr><td>Event cash tips (envelope, dual-counted)</td><td class="num">$76.00</td><td>Event pool</td></tr>
+          <tr class="total"><td>Regular pool</td><td class="num">$3,688.20</td><td></td></tr>
+          <tr class="total"><td>Event pool</td><td class="num">$486.00</td><td></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="s2">
+      <h2 id="s2"><span class="n">02</span> Roster &amp; time</h2>
+      <p class="note">Everyone on the floor that day, with the role and floor they actually worked, scheduled vs actual punches, and the rate payroll will use. Flags (E1&ndash;E4) are the exceptions the verification pass works through in section 04.</p>
+      <table>
+        <tr><th>Staff (fictional)</th><th>Role</th><th>Floor / scope</th><th>Scheduled</th><th>Actual punches</th><th class="num">Hours</th><th class="num">Rate</th><th>Flag</th></tr>
+        <tr><td>A. Reyes</td><td>Bay Host</td><td>Floor 1</td><td>16:00–23:30</td><td>16:02–23:30</td><td class="num">7.50</td><td class="num">$7.50</td><td></td></tr>
+<tr><td>J. Okafor</td><td>Bay Host</td><td>Floor 1</td><td>17:00–23:00</td><td>17:00–23:04</td><td class="num">6.00</td><td class="num">$7.50</td><td></td></tr>
+<tr><td>M. Tran</td><td>Bay Host</td><td>Floor 2</td><td>15:00–22:00</td><td>15:01–23:02</td><td class="num">8.00</td><td class="num">$7.50</td><td><span class="flag">E3</span></td></tr>
+<tr><td>S. Delgado</td><td>Bay Host</td><td>Floor 2</td><td>16:00–23:00</td><td>16:00–23:00</td><td class="num">7.00</td><td class="num">$7.50</td><td></td></tr>
+<tr><td>K. Brooks</td><td>Bay Host</td><td>Floor 2</td><td>17:30–23:00</td><td>17:31–23:00</td><td class="num">5.50</td><td class="num">$7.50</td><td><span class="flag">E2</span></td></tr>
+<tr><td>R. Patel</td><td>Bay Host</td><td>Floor 3</td><td>16:00–23:15</td><td>16:00–23:15</td><td class="num">7.25</td><td class="num">$7.50</td><td><span class="flag">E4</span></td></tr>
+<tr><td>T. Nguyen</td><td>Bay Host</td><td>Floor 3</td><td>16:30–23:15</td><td>16:29–23:15</td><td class="num">6.75</td><td class="num">$7.50</td><td></td></tr>
+<tr><td>D. Coleman</td><td>Bartender</td><td>All floors</td><td>15:00–23:00</td><td>15:00–23:03</td><td class="num">8.00</td><td class="num">$9.00</td><td></td></tr>
+<tr><td>P. Alvarez</td><td>Bartender</td><td>All floors</td><td>16:00–23:30</td><td>15:58–23:30</td><td class="num">7.50</td><td class="num">$9.00</td><td></td></tr>
+<tr><td>J. Mensah</td><td>Barback</td><td>All floors</td><td>17:00–23:30</td><td>17:02–23:30</td><td class="num">6.50</td><td class="num">$8.00</td><td></td></tr>
+<tr><td>L. Fontaine</td><td>Runner</td><td>All floors</td><td>17:00–23:00</td><td>17:00–23:00</td><td class="num">6.00</td><td class="num">$7.75</td><td></td></tr>
+<tr><td>B. Whitaker</td><td>Runner</td><td>All floors</td><td>18:00–23:00</td><td>18:01– <b>missing</b></td><td class="num">5.00</td><td class="num">$7.75</td><td><span class="flag">E1</span></td></tr>
+<tr><td>H. Lindqvist</td><td>Greeter</td><td>Lobby</td><td>17:00–20:00</td><td>17:00–20:00</td><td class="num">3.00</td><td class="num">$12.00</td><td></td></tr>
+<tr><td>C. Ortiz</td><td>Greeter</td><td>Lobby</td><td>18:00–20:30</td><td>18:00–20:32</td><td class="num">2.50</td><td class="num">$12.00</td><td></td></tr>
+<tr><td>N. Farrell</td><td>Event Captain</td><td>Events</td><td>16:00–21:00</td><td>16:00–21:00</td><td class="num">5.00</td><td class="num">$16.00</td><td></td></tr>
+<tr><td>G. Romano</td><td>Event Server</td><td>Events</td><td>16:30–21:00</td><td>16:30–21:00</td><td class="num">4.50</td><td class="num">$14.00</td><td></td></tr>
+<tr><td>E. Aydin</td><td>Event Server</td><td>Events</td><td>16:30–21:00</td><td>16:28–21:00</td><td class="num">4.50</td><td class="num">$14.00</td><td></td></tr>
+      </table>
+    </section>
+
+    <section aria-labelledby="s3">
+      <h2 id="s3"><span class="n">03</span> Allocation pass</h2>
+      <p class="note">The regular pool splits by role percentage first. Bay Hosts draw only from the floor they worked &mdash; each floor's host share is split by hours on that floor. Bartenders, Barbacks, Runners and Greeters are tipped out on all floors, so they split the venue-wide share by hours. The event pool is allocated separately, to event staff only, by event hours.</p>
+      <div class="cols">
+        <table>
+          <caption>Tip-out rules (regular pool $3,688.20)</caption>
+          <tr><th>Role</th><th class="num">Share</th><th>Scope</th><th>Basis</th><th class="num">Pool $</th></tr>
+          <tr><td>Bay Hosts</td><td class="num">62%</td><td>Floor worked</td><td>Hours on floor</td><td class="num">$2,286.68</td></tr>
+          <tr><td>Bartenders</td><td class="num">18%</td><td>All floors</td><td>Hours</td><td class="num">$663.88</td></tr>
+          <tr><td>Runners</td><td class="num">8%</td><td>All floors</td><td>Hours</td><td class="num">$295.06</td></tr>
+          <tr><td>Greeters</td><td class="num">7%</td><td>All floors</td><td>Hours</td><td class="num">$258.17</td></tr>
+          <tr><td>Barbacks</td><td class="num">5%</td><td>All floors</td><td>Hours</td><td class="num">$184.41</td></tr>
+          <tr class="total"><td>Event pool (separate)</td><td class="num">100%</td><td>Events only</td><td>Event hours</td><td class="num">$486.00</td></tr>
+        </table>
+        <table>
+          <caption>Regular pool by floor</caption>
+          <tr><th>Floor</th><th class="num">Pool</th><th class="num">Host share (62%)</th><th>Hosts</th></tr>
+          <tr><td>Floor 1</td><td class="num">$1,204.60</td><td class="num">$746.85</td><td>Reyes 7.5h &middot; Okafor 6.0h</td></tr>
+          <tr><td>Floor 2</td><td class="num">$1,318.40</td><td class="num">$817.41</td><td>Tran 8.0h &middot; Delgado 7.0h &middot; Brooks 5.5h</td></tr>
+          <tr><td>Floor 3</td><td class="num">$1,165.20</td><td class="num">$722.42</td><td>Patel 7.25h &middot; Nguyen 6.75h</td></tr>
+          <tr class="total"><td>Total</td><td class="num">$3,688.20</td><td class="num">$2,286.68</td><td></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="s4">
+      <h2 id="s4"><span class="n">04</span> Verification pass</h2>
+      <p class="note">Before anything finalizes, every punch is checked against the schedule and every rate against the HR record. Nothing here is auto-approved: each exception is corrected or signed off, and the correction is what the statements in section 06 are built from.</p>
+      <table>
+        <tr><th>ID</th><th>Staff</th><th>Check</th><th>Found</th><th>Correction</th><th>Status</th></tr>
+        <tr><td>E1</td><td>B. Whitaker</td><td>Clock-out present</td><td>No clock-out punched</td><td>Out-time set to scheduled 23:00, confirmed with MOD</td><td><span class="chip">Corrected</span></td></tr>
+        <tr><td>E2</td><td>K. Brooks</td><td>Rate vs HR record</td><td>POS rate $7.25 vs HR rate $7.50</td><td>HR rate applied (+$1.38 wages)</td><td><span class="chip">Corrected</span></td></tr>
+        <tr><td>E3</td><td>M. Tran</td><td>Hours vs schedule</td><td>Worked 8.00h vs 7.00h scheduled</td><td>Extra hour approved by MOD (Floor 2 event spillover)</td><td><span class="chip">Approved</span></td></tr>
+        <tr><td>E4</td><td>R. Patel</td><td>Meal break length</td><td>Break logged at 22 minutes</td><td>Noted on the day record; no deduction per venue policy</td><td><span class="chip warn">Noted</span></td></tr>
+      </table>
+    </section>
+
+    <section aria-labelledby="s5">
+      <h2 id="s5"><span class="n">05</span> Reconciliation &mdash; two runs, one number</h2>
+      <p class="note">The same day is run twice, independently: this allocation and the office manager's parallel payroll run. The runs are compared line by line; every difference is traced to its cause and resolved before the day can finalize. This cross-check is the point of the process.</p>
+      <table>
+        <tr><th>Line</th><th class="num">This run</th><th class="num">Parallel run</th><th class="num">Difference</th><th>Resolution</th></tr>
+        <tr><td>Regular pool</td><td class="num">$3,688.20</td><td class="num">$3,688.20</td><td class="num agree">$0.00</td><td>&mdash;</td></tr>
+        <tr><td>Event pool</td><td class="num">$486.00</td><td class="num">$410.00</td><td class="num diff">$76.00</td><td>Parallel run missed the event cash envelope. Envelope log and dual-count signatures produced; parallel run amended.</td></tr>
+        <tr><td>Total wages</td><td class="num">$908.76</td><td class="num">$907.38</td><td class="num diff">$1.38</td><td>Parallel run carried Brooks at the POS rate ($7.25). HR rate ($7.50) governs; amended.</td></tr>
+        <tr><td>Total tips allocated</td><td class="num">$4,174.20</td><td class="num">$4,098.20</td><td class="num diff">$76.00</td><td>Same event-cash difference; clears with the event pool.</td></tr>
+        <tr><td>Headcount paid</td><td class="num">17</td><td class="num">17</td><td class="num agree">0</td><td>&mdash;</td></tr>
+        <tr class="total"><td>After resolution</td><td class="num" colspan="3">Runs agree on every line</td><td><span class="chip">Cleared to finalize</span></td></tr>
+      </table>
+    </section>
+
+    <section aria-labelledby="s6">
+      <h2 id="s6"><span class="n">06</span> Output &mdash; per-person statements &amp; finalized totals</h2>
+      <p class="note">What each person earned and why: hours at their verified rate, plus their tip share from the pool their role and floor drew from. The finalized totals below are what feed payroll.</p>
+      <table>
+        <tr><th>Staff</th><th>Role</th><th class="num">Hours</th><th class="num">Wages</th><th class="num">Tips</th><th class="num">Total</th></tr>
+        <tr><td>A. Reyes</td><td>Bay Host</td><td class="num">7.50</td><td class="num">$56.25</td><td class="num">$414.92</td><td class="num tot">$471.17</td></tr>
+<tr><td>J. Okafor</td><td>Bay Host</td><td class="num">6.00</td><td class="num">$45.00</td><td class="num">$331.93</td><td class="num tot">$376.93</td></tr>
+<tr><td>M. Tran</td><td>Bay Host</td><td class="num">8.00</td><td class="num">$60.00</td><td class="num">$318.98</td><td class="num tot">$378.98</td></tr>
+<tr><td>S. Delgado</td><td>Bay Host</td><td class="num">7.00</td><td class="num">$52.50</td><td class="num">$279.12</td><td class="num tot">$331.62</td></tr>
+<tr><td>K. Brooks</td><td>Bay Host</td><td class="num">5.50</td><td class="num">$41.25</td><td class="num">$219.31</td><td class="num tot">$260.56</td></tr>
+<tr><td>R. Patel</td><td>Bay Host</td><td class="num">7.25</td><td class="num">$54.38</td><td class="num">$374.11</td><td class="num tot">$428.49</td></tr>
+<tr><td>T. Nguyen</td><td>Bay Host</td><td class="num">6.75</td><td class="num">$50.63</td><td class="num">$348.31</td><td class="num tot">$398.94</td></tr>
+<tr><td>D. Coleman</td><td>Bartender</td><td class="num">8.00</td><td class="num">$72.00</td><td class="num">$342.65</td><td class="num tot">$414.65</td></tr>
+<tr><td>P. Alvarez</td><td>Bartender</td><td class="num">7.50</td><td class="num">$67.50</td><td class="num">$321.23</td><td class="num tot">$388.73</td></tr>
+<tr><td>J. Mensah</td><td>Barback</td><td class="num">6.50</td><td class="num">$52.00</td><td class="num">$184.41</td><td class="num tot">$236.41</td></tr>
+<tr><td>L. Fontaine</td><td>Runner</td><td class="num">6.00</td><td class="num">$46.50</td><td class="num">$160.94</td><td class="num tot">$207.44</td></tr>
+<tr><td>B. Whitaker</td><td>Runner</td><td class="num">5.00</td><td class="num">$38.75</td><td class="num">$134.12</td><td class="num tot">$172.87</td></tr>
+<tr><td>H. Lindqvist</td><td>Greeter</td><td class="num">3.00</td><td class="num">$36.00</td><td class="num">$140.82</td><td class="num tot">$176.82</td></tr>
+<tr><td>C. Ortiz</td><td>Greeter</td><td class="num">2.50</td><td class="num">$30.00</td><td class="num">$117.35</td><td class="num tot">$147.35</td></tr>
+<tr><td>N. Farrell</td><td>Event Captain</td><td class="num">5.00</td><td class="num">$80.00</td><td class="num">$173.58</td><td class="num tot">$253.58</td></tr>
+<tr><td>G. Romano</td><td>Event Server</td><td class="num">4.50</td><td class="num">$63.00</td><td class="num">$156.21</td><td class="num tot">$219.21</td></tr>
+<tr><td>E. Aydin</td><td>Event Server</td><td class="num">4.50</td><td class="num">$63.00</td><td class="num">$156.21</td><td class="num tot">$219.21</td></tr>
+        <tr class="total"><td colspan="2">Totals &mdash; 17 staff</td><td class="num">100.50</td><td class="num">$908.76</td><td class="num">$4,174.20</td><td class="num">$5,082.96</td></tr>
+      </table>
+      <div class="fin">
+        <div><p class="k">Total wages</p><p class="v">$908.76</p></div>
+        <div><p class="k">Total tips allocated</p><p class="v">$4,174.20</p></div>
+        <div><p class="k">Gross for the day</p><p class="v">$5,082.96</p></div>
+        <div><p class="k">Headcount</p><p class="v">17</p></div>
+        <div><p class="k">Exceptions</p><p class="v">4 &middot; all resolved</p></div>
+      </div>
+    </section>
+
+    <p class="foot">Representative work example, built to show the shape and depth of the DSR tip-allocation process Jenna Morrow ran as lead admin. The venue, staff and every number are fictional; the screens are a reconstruction for this portfolio, not any employer's system. Sample data only; no company information.</p>
+  </div>
+</div>
+</body>
+</html>
