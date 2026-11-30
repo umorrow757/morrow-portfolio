@@ -223,7 +223,7 @@ function initJumps() {
 
 /* ---------- Entry reveals: play once ---------- */
 function initReveals() {
-  const els = $$('.reveal');
+  const els = $$('.reveal, .stage');
   if (!('IntersectionObserver' in window) || reduce.matches) { els.forEach((el) => el.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => {
     es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
@@ -312,3 +312,46 @@ initCopy();
 initWhyMe();
 initSwitches();
 initViews();
+
+/* Living Table+ backdrop: animated node graph on every page (main.js is loaded site-wide).
+   Reduced motion: one static frame. Pauses when the tab is hidden. */
+function initBgGraph(){
+  if(document.getElementById('bg-graph'))return;
+  var cv=document.createElement('canvas');cv.id='bg-graph';cv.setAttribute('aria-hidden','true');
+  document.body.insertBefore(cv,document.body.firstChild);
+  var ctx=cv.getContext('2d');if(!ctx)return;
+  var W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1),nodes=[],mx=-999,my=-999;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=window.innerWidth;H=window.innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.max(26,Math.min(64,Math.floor(W*H/26000)));nodes=[];
+    for(var i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.4+Math.random()*2.2,p:Math.random()*6.28});}
+  function frame(t){
+    ctx.clearRect(0,0,W,H);var i,j,a,b,dx,dy,d;
+    for(i=0;i<nodes.length;i++){a=nodes[i];
+      for(j=i+1;j<nodes.length;j++){b=nodes[j];dx=a.x-b.x;dy=a.y-b.y;d=dx*dx+dy*dy;
+        if(d<16900){ctx.strokeStyle='rgba(129,140,248,'+(0.16*(1-d/16900)).toFixed(3)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}}
+    for(i=0;i<nodes.length;i++){a=nodes[i];var pr=a.r+Math.sin(t/900+a.p)*0.7;
+      ctx.fillStyle='rgba(165,180,252,.9)';ctx.beginPath();ctx.arc(a.x,a.y,Math.max(.6,pr),0,6.29);ctx.fill();}
+    var gx=W*0.80, gy=H*0.30, R=Math.max(70,Math.min(165,Math.min(W,H)*0.17)), tt=t/1000;
+    var grd=ctx.createRadialGradient(gx,gy,R*0.2,gx,gy,R*1.7);
+    grd.addColorStop(0,'rgba(99,102,241,.10)');grd.addColorStop(1,'rgba(99,102,241,0)');
+    ctx.fillStyle=grd;ctx.beginPath();ctx.arc(gx,gy,R*1.7,0,6.29);ctx.fill();
+    ctx.strokeStyle='rgba(129,140,248,.20)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(gx,gy,R,0,6.29);ctx.stroke();
+    for(var m=0;m<3;m++){var rx=Math.abs(Math.cos(tt*.14+m*1.047))*R;if(rx>2){ctx.strokeStyle='rgba(129,140,248,.13)';ctx.beginPath();ctx.ellipse(gx,gy,rx,R,0,0,6.29);ctx.stroke();}}
+    for(var q=-1;q<=1;q++){ctx.strokeStyle='rgba(129,140,248,.10)';ctx.beginPath();ctx.ellipse(gx,gy+q*R*.45,R*Math.cos(Math.asin(q*.45)),R*.30,0,0,6.29);ctx.stroke();}
+    ctx.save();ctx.translate(gx,gy);ctx.rotate(-.42+tt*.03);ctx.setLineDash([7,9]);ctx.strokeStyle='rgba(165,180,252,.20)';ctx.beginPath();ctx.ellipse(0,0,R*1.38,R*.36,0,0,6.29);ctx.stroke();ctx.restore();
+    ctx.save();ctx.translate(gx,gy);ctx.rotate(.30-tt*.021);ctx.setLineDash([3,11]);ctx.strokeStyle='rgba(129,140,248,.13)';ctx.beginPath();ctx.ellipse(0,0,R*1.58,R*.44,0,0,6.29);ctx.stroke();ctx.restore();
+    ctx.setLineDash([]);
+    if(reduced)return;
+    for(i=0;i<nodes.length;i++){a=nodes[i];a.x+=a.vx;a.y+=a.vy;
+      dx=a.x-mx;dy=a.y-my;d=dx*dx+dy*dy;if(d<12100&&d>1){var f=14/Math.sqrt(d);a.x+=dx*f*.12;a.y+=dy*f*.12;}
+      if(a.x<-20)a.x=W+20;if(a.x>W+20)a.x=-20;if(a.y<-20)a.y=H+20;if(a.y>H+20)a.y=-20;}
+    if(!document.hidden)requestAnimationFrame(frame);}
+  window.addEventListener('resize',function(){size();if(reduced)frame(0);});
+  window.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;},{passive:true});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!reduced)requestAnimationFrame(frame);});
+  size();requestAnimationFrame(frame);
+}
+initBgGraph();
+if (document.body) document.body.classList.add('landed');

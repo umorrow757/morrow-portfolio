@@ -22,9 +22,9 @@
 <meta name="twitter:description" content="An interactive portfolio: working examples, video walkthroughs, toolkit and work history. All demos use sample data.">
 <meta name="twitter:image" content="https://umorrow757.github.io/morrow-portfolio/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261130">
 <script>if('noModule' in HTMLScriptElement.prototype)document.documentElement.className='js'</script>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=20261130"></script>
 <style>
 .brand-jenna{margin-left:auto}
 body.jenna-view{--indigo:#B76E79;--indigo-text:#E8B4A0;--cta:#A85D68;--cyan:#F2C4B3}
@@ -61,6 +61,8 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
     <a href="undrae.html#why-me">Why work with me</a>
     <a href="jenna.html">Jenna Morrow</a>
     <a href="showcase.html" aria-current="page">Showcase</a>
+    <a href="examples.html">Examples</a>
+    <a href="useful.html">Useful things</a>
     <a href="work.html">Work history</a>
     <a href="twomorrows.html">TwoMorrows HR</a>
     <a href="undrae.html#contact">Contact</a>
@@ -74,7 +76,7 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
     <div class="sec-head">
       <p class="kicker">Showcase</p>
       <h2 id="h-showcase">Don't read about it. Open it.</h2>
-      <p class="sec-sub">Ten pieces of my work. Seven have a small working example you can try here, and every one has a video. Everything on this page uses sample data. Nothing links to a private app.</p>
+      <p class="sec-sub">Twelve pieces of my work. Most have a working example you can try right here, and the filmed ones carry a video. Everything on this page uses sample data. Nothing links to a private app.</p>
     </div>
 
     <div class="sc-stage">
@@ -94,12 +96,14 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
           <button type="button" class="plate tile" data-open="s8"><span class="tile-n">02</span><span class="tile-t">Footprint map</span><span class="tile-d">Every location on one map, ranked and clickable.</span><span class="badge">Try it + video</span></button>
           <button type="button" class="plate tile" data-open="s9"><span class="tile-n">03</span><span class="tile-t">Dashboard examples</span><span class="tile-d">Status boards, tickers and graphs on one pretend company.</span><span class="badge">Try it + video</span></button>
           <button type="button" class="plate tile" data-open="s2"><span class="tile-n">04</span><span class="tile-t">Home command center</span><span class="tile-d">A private household web app, shown by video.</span><span class="badge quiet">Video</span></button>
-          <button type="button" class="plate tile" data-open="s3"><span class="tile-n">05</span><span class="tile-t">Little Legends racing game</span><span class="tile-d">A 30 second playable racing slice.</span><span class="badge">Try it + video</span></button>
+          <button type="button" class="plate tile" data-open="s3"><span class="tile-n">05</span><span class="tile-t">Little Legends racing game</span><span class="tile-d">A playable racing miniature: circuit, two laps, four racers.</span><span class="badge">Try it + video</span></button>
           <button type="button" class="plate tile" data-open="s4"><span class="tile-n">06</span><span class="tile-t">Office mini games</span><span class="tile-d">Small office-themed games, shown by video.</span><span class="badge quiet">Video</span></button>
           <button type="button" class="plate tile" data-open="s5"><span class="tile-n">07</span><span class="tile-t">Candidate pages</span><span class="tile-d">The interactive page format I built at Harbor Group.</span><span class="badge">Try it + video</span></button>
           <button type="button" class="plate tile" data-open="s10"><span class="tile-n">08</span><span class="tile-t">Submittal slate</span><span class="tile-d">A one-page candidate slate a hiring manager answers in one tap.</span><span class="badge">Try it + video</span></button>
           <button type="button" class="plate tile" data-open="s6"><span class="tile-n">09</span><span class="tile-t">Decision video briefings</span><span class="tile-d">A short video in place of a long report.</span><span class="badge quiet">Video</span></button>
           <button type="button" class="plate tile" data-open="s7"><span class="tile-n">10</span><span class="tile-t">AI agent bench</span><span class="tile-d">How I direct a team of AI agents to plan, build and review.</span><span class="badge">Try it + video</span></button>
+          <button type="button" class="plate tile" data-open="s11"><span class="tile-n">11</span><span class="tile-t">Games in the workshop</span><span class="tile-d">The game builds on the bench right now, with their progress and the workshop cast.</span><span class="badge quiet">Build log</span></button>
+          <button type="button" class="plate tile" data-open="s12"><span class="tile-n">12</span><span class="tile-t">My Little Office — HR Tycoon</span><span class="tile-d">The full management sim, playable right here on the page.</span><span class="badge">Play it</span></button>
         </div>
 
         <!-- S1 -->
@@ -113,10 +117,14 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
             <div><dt>What he built</dt><dd>Not just the front end. The data plumbing is his too: the sourcing tracker worksheet, its live data connections to the team's recruiting systems (built on OData, an open data standard), and the outreach templates behind the Message builder.</dd></div>
             <div><dt>The daily loop</dt><dd>Each workday starts from a fresh file. Work the queue top-down, mark what went out, and your own corrections ride over the next refresh.</dd></div>
           </dl>
-          <div class="demo" data-demo="s1" style="min-height:var(--s1-h,44rem)"><p class="demo-wait">The working example loads here. It needs JavaScript.</p></div>
+          <div class="stage demo-stage"><div class="stage-bar"><span class="stage-chip">Working example</span><span class="stage-name">Sourcing command center, live demo</span><p class="stage-shows">Shows: the full recruiting desk on one screen. Work the queue; it answers.</p></div><div class="demo" data-demo="s1" style="min-height:var(--s1-h,44rem)"><p class="demo-wait">The working example loads here. It needs JavaScript.</p></div></div>
           <figure class="vidfig">
-            <div class="vid vid-empty" role="img" aria-label="Video walkthrough: sourcing command center — in production"><p>Video walkthrough in production.</p></div>
-            <figcaption>Video walkthrough with captions.</figcaption>
+            <video class="vid" controls preload="none" playsinline aria-label="Video walkthrough: sourcing command center">
+                <source src="videos/wt-s1.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="videos/wt-s1.vtt" default>
+              </video>
+            <figcaption><span class="film-chip">Real demo</span> Video walkthrough with captions.</figcaption>
+            <p class="transcript">Each workday starts from a fresh file. Work the queue top-down. Mark what went out. Your own corrections ride over the next refresh.</p>
           </figure>
         </article>
 
@@ -130,8 +138,12 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
           </dl>
           <div class="demo" data-demo="s8" style="min-height:var(--fp-h,260px)"><p class="demo-wait">The working example loads here. It needs JavaScript.</p></div>
           <figure class="vidfig">
-            <div class="vid vid-empty" role="img" aria-label="Video walkthrough: footprint map — in production"><p>Video walkthrough in production.</p></div>
-            <figcaption>Video walkthrough with captions.</figcaption>
+            <video class="vid" controls preload="none" playsinline aria-label="Video walkthrough: footprint map">
+                <source src="videos/wt-s8.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="videos/wt-s8.vtt" default>
+              </video>
+            <figcaption><span class="film-chip">Real demo</span> Video walkthrough with captions.</figcaption>
+            <p class="transcript">Every pretend site on one map. Pick the number that shades the map. Filter by site type. Click a region for its detail and rank.</p>
           </figure>
         </article>
 
@@ -141,7 +153,7 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
           <h3 id="t-s9" tabindex="-1">Dashboard examples</h3>
           <dl class="facts">
             <div><dt>What it shows</dt><dd>The dashboard pieces I build: status boards, progress bars, tickers and graphs.</dd></div>
-            <div><dt>How it works</dt><dd>Four tabs on one pretend dragon daycare: content pipeline, app and game building, business, and finance. Every name and number is invented.</dd></div>
+            <div><dt>How it works</dt><dd>Four tabs: a content pipeline, app and game building, and finance on one pretend dragon daycare, plus a business tab running a pretend recruiting practice. Every name and number is invented.</dd></div>
           </dl>
           <div class="demo" data-demo="s9" style="min-height:var(--s9-h,40rem)"><p class="demo-wait">The working example loads here. It needs JavaScript.</p></div>
           <div class="vid4">
@@ -150,7 +162,7 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
                 <source src="videos/d9-content.mp4" type="video/mp4">
                 <track kind="captions" srclang="en" label="English captions" src="videos/d9-content.vtt" default>
               </video>
-              <figcaption>Content pipeline. Silent, with captions.</figcaption>
+              <figcaption><span class="film-chip">Real demo</span> Content pipeline. Silent, with captions.</figcaption>
               <p class="transcript">Sample data. Pretend company. Every piece and where it stands. This month's goals, as progress bars. Updates roll by. Pause them any time. Point at a week to read its views.</p>
             </figure>
             <figure class="vidfig">
@@ -158,7 +170,7 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
                 <source src="videos/d9-builds.mp4" type="video/mp4">
                 <track kind="captions" srclang="en" label="English captions" src="videos/d9-builds.vtt" default>
               </video>
-              <figcaption>App and game building. Silent, with captions.</figcaption>
+              <figcaption><span class="film-chip">Real demo</span> App and game building. Silent, with captions.</figcaption>
               <p class="transcript">Sample data. Pretend company. Every build and its status. Tasks done on each build. Blocked work is flagged on the board. Point at a week to read tasks closed.</p>
             </figure>
             <figure class="vidfig">
@@ -166,15 +178,15 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
                 <source src="videos/d9-business.mp4" type="video/mp4">
                 <track kind="captions" srclang="en" label="English captions" src="videos/d9-business.vtt" default>
               </video>
-              <figcaption>Business. Silent, with captions.</figcaption>
-              <p class="transcript">Sample data. Pretend company. Four pretend lairs on one board. Beds filled at each lair. The headline numbers sit up top. Point at a month to read enrollment.</p>
+              <figcaption><span class="film-chip">Real demo</span> Business. Silent, with captions.</figcaption>
+              <p class="transcript">Sample data. Pretend company. Five open reqs on one board. Days open against a 45-day goal. The headline numbers sit up top. Point at a month to read hires.</p>
             </figure>
             <figure class="vidfig">
               <video class="vid" controls preload="none" playsinline aria-label="Video walkthrough: Finance dashboard">
                 <source src="videos/d9-finance.mp4" type="video/mp4">
                 <track kind="captions" srclang="en" label="English captions" src="videos/d9-finance.vtt" default>
               </video>
-              <figcaption>Finance. Silent, with captions.</figcaption>
+              <figcaption><span class="film-chip">Real demo</span> Finance. Silent, with captions.</figcaption>
               <p class="transcript">Sample data. Pretend company. Pretend money at a glance. Spent against budget, line by line. Over budget is flagged on the board. Point at a month to read revenue.</p>
             </figure>
           </div>
@@ -190,8 +202,12 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
           </dl>
           <p class="note">Video only. The real app is private, so nothing here links to it and the walkthrough uses sample data.</p>
           <figure class="vidfig">
-            <div class="vid vid-empty" role="img" aria-label="Video walkthrough: home command center — in production"><p>Video walkthrough in production.</p></div>
-            <figcaption>Video walkthrough with captions.</figcaption>
+            <video class="vid" controls preload="none" playsinline aria-label="Video walkthrough: home command center">
+                <source src="videos/wt-s2.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="videos/wt-s2.vtt" default>
+              </video>
+            <figcaption><span class="film-chip proto">Illustrative prototype</span> Video walkthrough with captions. Filmed on a stand-in rig built for the camera, showing how the piece is meant to run.</figcaption>
+            <p class="transcript">A pretend household, sample data. Money and bills on one screen. The week ahead. Decisions with who decides.</p>
           </figure>
         </article>
 
@@ -201,12 +217,16 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
           <h3 id="t-s3" tabindex="-1">Little Legends racing game</h3>
           <dl class="facts">
             <div><dt>What it replaced</dt><dd>Worksheets and flashcards.</dd></div>
-            <div><dt>How it works</dt><dd>A children's learning app where practice feels like play. This slice is one 30 second race with generic players.</dd></div>
+            <div><dt>How it works</dt><dd>A children's learning app where practice feels like play. This playable miniature keeps the real game's shape: a full circuit, continuous steering, grass that slows you, a speedometer and two laps against three racers, the fictional Willow family.</dd></div>
           </dl>
-          <div class="demo" data-demo="s3"><p class="demo-wait">The playable example loads here. It needs JavaScript.</p></div>
+          <div class="stage demo-stage"><div class="stage-bar"><span class="stage-chip">Playable example</span><span class="stage-name">Little Legends racing, playable</span><p class="stage-shows">Shows: the real game's racing in miniature. Steer with the arrow keys or hold the buttons.</p></div><div class="demo" data-demo="s3"><p class="demo-wait">The playable example loads here. It needs JavaScript.</p></div></div>
           <figure class="vidfig">
-            <div class="vid vid-empty" role="img" aria-label="Video walkthrough: Little Legends racing game — in production"><p>Video walkthrough in production.</p></div>
-            <figcaption>Video walkthrough with captions.</figcaption>
+            <video class="vid" controls preload="none" playsinline aria-label="Video walkthrough: Little Legends racing game">
+                <source src="videos/wt-s3.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="videos/wt-s3.vtt" default>
+              </video>
+            <figcaption><span class="film-chip">Real demo</span> Video walkthrough with captions.</figcaption>
+            <p class="transcript">A racing game I built. Quick races, simple controls. Pretend players only.</p>
           </figure>
         </article>
 
@@ -220,8 +240,12 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
           </dl>
           <p class="note">Video only. The racing game is the playable example on this page.</p>
           <figure class="vidfig">
-            <div class="vid vid-empty" role="img" aria-label="Video walkthrough: office mini games — in production"><p>Video walkthrough in production.</p></div>
-            <figcaption>Video walkthrough with captions.</figcaption>
+            <video class="vid" controls preload="none" playsinline aria-label="Video walkthrough: office mini games">
+                <source src="videos/wt-s4.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="videos/wt-s4.vtt" default>
+              </video>
+            <figcaption><span class="film-chip proto">Illustrative prototype</span> Video walkthrough with captions. Filmed on a stand-in rig: the office mini-games themselves are still being located, so this film illustrates the piece rather than demonstrating the finished games.</figcaption>
+            <p class="transcript">Quick games for a team break. Short rounds. Guest players only.</p>
           </figure>
         </article>
 
@@ -236,8 +260,12 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
           </dl>
           <div class="demo" data-demo="s5" style="min-height:var(--s5-h,260px)"><p class="demo-wait">The working example loads here. It needs JavaScript.</p></div>
           <figure class="vidfig">
-            <div class="vid vid-empty" role="img" aria-label="Video walkthrough: candidate pages — in production"><p>Video walkthrough in production.</p></div>
-            <figcaption>Video walkthrough with captions.</figcaption>
+            <video class="vid" controls preload="none" playsinline aria-label="Video walkthrough: candidate pages">
+                <source src="videos/wt-s5.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="videos/wt-s5.vtt" default>
+              </video>
+            <figcaption><span class="film-chip">Real demo</span> Video walkthrough with captions.</figcaption>
+            <p class="transcript">One page per open role. Pay up front, with the math shown. Where the role can lead. Answers and next steps in one place.</p>
           </figure>
         </article>
 
@@ -250,12 +278,15 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
             <div><dt>What it shows</dt><dd>A one-page candidate slate a hiring manager can read in a minute and answer in one tap.</dd></div>
             <div><dt>How it works</dt><dd>One page per candidate: the facts, a timeline, why they moved on, and four one-tap replies. A short silent video carries the same slate for phones.</dd></div>
           </dl>
-          <div class="demo" data-demo="s10" style="min-height:var(--s10-h,40rem)"><p class="demo-wait">The working example loads here. It needs JavaScript.</p></div>
+          <div class="stage demo-stage"><div class="stage-bar"><span class="stage-chip">Working example</span><span class="stage-name">Candidate slate, live demo</span><p class="stage-shows">Shows: a one-page slate a hiring manager can read in a minute and answer in one tap.</p></div><div class="demo" data-demo="s10" style="min-height:var(--s10-h,40rem)"><p class="demo-wait">The working example loads here. It needs JavaScript.</p></div></div>
           <figure class="vidfig">
-            <div class="vid vid-empty" role="img" aria-label="Sample submittal video, silent with captions — in production"><p>Video walkthrough in production.</p></div>
-            <figcaption>Sample submittal video. Silent, with captions; a transcript sits below.</figcaption>
+            <video class="vid" controls preload="none" playsinline aria-label="Sample submittal video, silent with captions">
+                <source src="videos/wt-s10.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="videos/wt-s10.vtt" default>
+              </video>
+            <figcaption><span class="film-chip">Real demo</span> Sample submittal video. Silent, with captions; a transcript sits below.</figcaption>
           </figure>
-          <p class="transcript">[CONFIRM: transcript]</p>
+          <p class="transcript">An example of what TwoMorrows HR could do for a business. A candidate's path at a glance. One tap sends a decision. Here it's a sample.</p>
         </article>
 
         <!-- S6 -->
@@ -268,9 +299,13 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
           </dl>
           <p class="note">Video only. A briefing is already a video, so the walkthrough is the example.</p>
           <figure class="vidfig">
-            <div class="vid vid-empty" role="img" aria-label="Video walkthrough: decision video briefings — in production"><p>Video walkthrough in production.</p></div>
-            <figcaption>Video walkthrough with captions.</figcaption>
+            <video class="vid" controls preload="none" playsinline aria-label="Video walkthrough: decision video briefings">
+                <source src="videos/wt-s6.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="videos/wt-s6.vtt" default>
+              </video>
+            <figcaption><span class="film-chip">Fictional briefing</span> Video walkthrough with captions.</figcaption>
           </figure>
+          <p class="transcript">Sample briefing. Smolder and Snooze Dragon Daycare is a pretend company. The ask: should we open a night nap shift for dragons that hatch after dark? Option one: open it in January. Two more nap cave attendants, about four thousand two hundred pretend dollars a month. Option two: run a four-week trial first. One attendant, about two thousand one hundred a month, then decide. Option three: wait until spring. No new cost, but late hatchers stay on the waitlist. The Dance Floor check: all three are safe. Option two is the most thoughtful and the most efficient. Your call: open it, try it, or wait. A read version of this briefing sits below the video.</p>
         </article>
 
         <!-- S7 -->
@@ -283,9 +318,46 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
           </dl>
           <div class="demo" data-demo="s7" style="min-height:var(--s7-h,36rem)"><p class="demo-wait">The working example loads here. It needs JavaScript.</p></div>
           <figure class="vidfig">
-            <div class="vid vid-empty" role="img" aria-label="Video walkthrough: AI agent bench — in production"><p>Video walkthrough in production.</p></div>
-            <figcaption>Video walkthrough with captions.</figcaption>
+            <video class="vid" controls preload="none" playsinline aria-label="Video walkthrough: AI agent bench">
+                <source src="videos/wt-s7.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="videos/wt-s7.vtt" default>
+              </video>
+            <figcaption><span class="film-chip">Real demo</span> Video walkthrough with captions.</figcaption>
+            <p class="transcript">A pretend bench and a sample task. Each step moves the card. Every step is logged. A person approves before it ships.</p>
           </figure>
+        </article>
+
+        <!-- S11 -->
+        <article class="plate sc-item" data-id="s11" aria-labelledby="t-s11">
+          <p class="mock">BUILDS IN PROGRESS</p>
+          <h3 id="t-s11" tabindex="-1">Games in the workshop</h3>
+          <dl class="facts">
+            <div><dt>Little Legends racing &mdash; playable above</dt><dd>The playable racing miniature at tile 05: a full circuit, two laps, four racers from the fictional Willow family. The full build is in its submission pass; the miniature is the piece visitors can play today.</dd></div>
+            <div><dt>Little Legends dollhouse &mdash; in build</dt><dd>A dollhouse that opens room by room inside the same Little Legends build &mdash; residents to meet, rooms to arrange, small stories to find. Rooms and residents are in progress alongside the racing build.</dd></div>
+            <div><dt>My Little Office (HR Tycoon) &mdash; live build</dt><dd>A management sim about running a small recruiting firm: open reqs, a team of recruiters, clients and cash. The current build is playable on this page. <a href="#showcase" data-open="s12">Play it here</a></dd></div>
+            </dl>
+          <p class="note">The workshop cast &mdash; one fictional crew turns up across all three builds: on the track, in the dollhouse, and around the office.</p>
+          <ul class="cast">
+            <li><span class="ava" style="--av:#4F46E5" aria-hidden="true">MV</span><span><b>Marlowe Voss</b> &mdash; the office manager in My Little Office; remembers every promise anyone has ever made her.</span></li>
+            <li><span class="ava" style="--av:#0E7490" aria-hidden="true">JP</span><span><b>June Park</b> &mdash; the racing crew&rsquo;s calmest driver; never brakes later than she means to.</span></li>
+            <li><span class="ava" style="--av:#B45309" aria-hidden="true">TM</span><span><b>Theo Marchetti</b> &mdash; keeps the office clock, the dollhouse clock, and every clock on the pit wall running on time.</span></li>
+            <li><span class="ava" style="--av:#15803D" aria-hidden="true">AN</span><span><b>Adaeze Nwosu</b> &mdash; the dollhouse&rsquo;s evening radio voice, broadcasting to every room after lights-out.</span></li>
+            <li><span class="ava" style="--av:#7C3AED" aria-hidden="true">SG</span><span><b>Silas Grey</b> &mdash; race-day strategist; prices the risk in every overtake before anyone tries it.</span></li>
+            <li><span class="ava" style="--av:#B76E79" aria-hidden="true">PI</span><span><b>Petra Ilves</b> &mdash; the dollhouse keeper, redrawing its floor plan every time a room moves.</span></li>
+          </ul>
+        </article>
+
+        <!-- S12 -->
+        <article class="plate sc-item" data-id="s12" aria-labelledby="t-s12">
+          <p class="mock">SAMPLE / MOCK DATA</p>
+          <h3 id="t-s12" tabindex="-1">My Little Office — HR Tycoon</h3>
+          <dl class="facts">
+            <div><dt>What it is</dt><dd>A management sim about running a small recruiting firm: open reqs, a team of recruiters, clients to win and cash to watch. Every company and person in it is fictional.</dd></div>
+            <div><dt>How it works</dt><dd>The game below is the real, current build, embedded from its own site, so what you play here is exactly what players get. It opens straight into the office: drag to move, grab slips at the intake table, and keep the desks fed.</dd></div>
+          </dl>
+          <div class="stage demo-stage"><div class="stage-bar"><span class="stage-chip">Playable game</span><span class="stage-name">HR Tycoon, the full build</span><p class="stage-shows">Shows: a complete game, designed and built end to end. Drag inside to move.</p></div>
+          <iframe class="tycoon-frame" style="display:block;width:min(430px,100%);height:min(84vh,760px);min-height:540px;margin:0 auto;border:0;background:#070d1d" src="https://twomorrows-hr-tycoon.web.app" title="My Little Office — HR Tycoon, playable game" loading="lazy" allow="autoplay"></iframe></div>
+          <p style="margin-top:.8rem"><a class="textlink" href="https://twomorrows-hr-tycoon.web.app" target="_blank" rel="noopener">Play full screen on its own site &rarr;</a></p>
         </article>
 
       </div>
@@ -323,7 +395,7 @@ body.jenna-view .brand-jenna span{color:var(--indigo-text)}
         <h3>Apple</h3>
         <dl class="tools">
           <div><dt>Apple Developer account</dt><dd>Set up and managed for my own app work.</dd></div>
-          <div><dt>App Store Connect</dt><dd>Took Little Legends through the submission process. <a href="#showcase" data-open="s3">Play the racing slice</a></dd></div>
+          <div><dt>App Store Connect</dt><dd>Took Little Legends through the submission process. <a href="#showcase" data-open="s3">Play the racing miniature</a></dd></div>
         </dl>
       </div>
       <div class="plate tool reveal">
