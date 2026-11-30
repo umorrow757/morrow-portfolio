@@ -1,3 +1,4 @@
+import { createScrollScene } from './scroll-scene.js?v=20261130-2';
 // Undrae Morrow portfolio: site motion, showcase views, lazy demos.
 // No network calls except the three lazy showcase modules. No storage, no cookies.
 
@@ -143,6 +144,7 @@ function setView(id) {
   grid.classList.toggle('closed', !!id);
   bar.hidden = !id;
   items.forEach((it) => it.classList.toggle('open', it.dataset.id === id));
+  mountShowcaseScene(id);
   if (id) {
     const n = ids.indexOf(id) + 1;
     statusEl.textContent = `Showing ${n} of ${ids.length}: ${$('#t-' + id).textContent}`;
@@ -151,6 +153,26 @@ function setView(id) {
   } else {
     statusEl.textContent = '';
   }
+}
+
+
+/* ---------- W1-B scroll choreography (Astra kernel, ASTRA_BUILD_W1B) ---------- */
+const showcaseScenes = new Map();
+function mountShowcaseScene(id) {
+  showcaseScenes.forEach((sc, root) => { if (!id || root.dataset.id !== id) { try { sc.destroy(); } catch (_) {} showcaseScenes.delete(root); } });
+  if (!id) return;
+  const root = items.find((it) => it.dataset.id === id);
+  if (!root || showcaseScenes.has(root)) return;
+  const scene = createScrollScene({
+    root,
+    reducedMotion: () => reduce.matches,
+    onProgress(_progress, frame) {
+      root.style.setProperty('--scene-y', (frame.channels.y * 0.55).toFixed(1) + 'px');
+      root.style.setProperty('--scene-graph-progress', String(frame.channels.graph));
+    }
+  });
+  scene.mount();
+  showcaseScenes.set(root, scene);
 }
 
 function openItem(id, fromEl) {
@@ -227,6 +249,7 @@ function initReveals() {
   if (!('IntersectionObserver' in window) || reduce.matches) { els.forEach((el) => el.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => {
     es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    els.forEach((el) => { if (el.classList.contains('stage')) el.addEventListener('animationend', () => el.classList.add('settled'), { once: true }); });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   els.forEach((el) => io.observe(el));
 }

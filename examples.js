@@ -1,3 +1,4 @@
+import { createScrollScene } from './scroll-scene.js?v=20261130-2';
 /* Examples page modules (wave 1). Every block guards on its element existing. */
 (function(){
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -406,4 +407,25 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && running) { running = false; cancelAnimationFrame(raf); }
   });
+})();
+
+
+/* ---------- W1-B scroll choreography (Astra kernel, ASTRA_BUILD_W1B) ---------- */
+(() => {
+  const stages = document.querySelectorAll('.stage');
+  if (!stages.length) return;
+  const scenes = [];
+  stages.forEach((root) => {
+    const scene = createScrollScene({
+      root,
+      reducedMotion: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      onProgress(_progress, frame) {
+        root.style.setProperty('--scene-y', (frame.channels.y * 0.55).toFixed(1) + 'px');
+        root.style.setProperty('--scene-graph-progress', String(frame.channels.graph));
+      }
+    });
+    scene.mount();
+    scenes.push(scene);
+  });
+  window.addEventListener('pagehide', () => scenes.forEach((sc) => { try { sc.destroy(); } catch (_) {} }), { once: true });
 })();

@@ -716,3 +716,10 @@ table.dash-tx td:last-child,table.dash-tx th:last-child{text-align:right}
 @media (prefers-reduced-motion: reduce){
   .stage{opacity:1}
 }
+
+/* ---- W1-B scroll choreography consumers (Astra kernel) ---- */
+.stage{--scene-y:0px;--scene-graph-progress:0;isolation:isolate}
+.stage::before{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:radial-gradient(620px 220px at calc(50% + var(--scene-graph-progress)*70px) -50px,rgba(99,102,241,.12),transparent 70%)}
+@media (prefers-reduced-motion: no-preference){
+  .stage.settled{animation:none;transform:translateY(var(--scene-y))}
+}
