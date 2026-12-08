@@ -64,6 +64,7 @@ const SECTIONS = [
   [`Hero: ${ROLE}`, () => [
     h('p', { class: 'cp-name', text: `${ROLE}, ${SITE}` }),
     h('p', { class: 'cp-role', text: `${CO} (pretend employer)` }),
+    h('p', { class: 'cp-lead', text: 'The daycare where keepers stay for winters, decisions are made at the lair, and every dragon naps safe. This page sells the job, the team, and the place, the way candidates actually choose.' }),
     h('p', { class: 'cp-pay' }, h('b', { text: `${usd(LOW)} to ${usd(HIGH)} an hour` }),
       h('span', { text: `${usd(year(LOW))} to ${usd(year(HIGH))} a year at ${HRS} hours a week. Sample dollars. The math is in Pay and Benefits.` })),
     facts([['Schedule', 'Full time, dawn roar shift'], ['Your team', '9 keepers'], ['In your care', '64 dragons, hatchling to elder'], ['Reports to', 'Regional Flame Director']]),
