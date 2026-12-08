@@ -262,6 +262,7 @@ html:not(.js) .sc-grid{display:none}
 .cp-panel ul,.cp-panel ol{display:grid;gap:8px}
 .cp-panel b{color:var(--ink);font-weight:700}
 .cp-panel .cp-name{color:var(--ink);font-size:1.35rem;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.cp-lead{color:var(--ink);font-size:1.06rem;font-weight:600;line-height:1.45;padding:10px 14px;border-left:3px solid var(--indigo-text);background:var(--bg2);border-radius:0 12px 12px 0}
 .cp-pay{display:grid;gap:4px;padding:14px;background:var(--bg2);border:1px solid var(--indigo-text);border-radius:12px}
 .cp-pay b{font-size:1.45rem;letter-spacing:-.02em;line-height:1.2}
 .cp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:8px}
