@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AI Enablement Work Samples - Undrae Morrow</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f6f9;
+        --surface: #ffffff;
+        --surface-2: #eef1f6;
+        --ink: #14213a;
+        --ink-2: #3c4a63;
+        --muted: #68768f;
+        --line: #d7dde8;
+        --navy: #16305c;
+        --navy-2: #0f2447;
+        --accent: #1d6fb8;
+        --accent-soft: #e3eef8;
+        --good: #1e7d4f;
+        --good-soft: #e2f2e8;
+        --warn: #a05a00;
+        --warn-soft: #fdf0da;
+        --wait: #7a4fa3;
+        --wait-soft: #f0e8f8;
+        --idle: #6b7686;
+        --idle-soft: #e8ebef;
+        --shadow: 0 1px 3px rgba(16, 32, 64, 0.08), 0 6px 20px rgba(16, 32, 64, 0.06);
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1220;
+          --surface: #141d31;
+          --surface-2: #1a253d;
+          --ink: #e9edf5;
+          --ink-2: #c2ccdf;
+          --muted: #93a1ba;
+          --line: #2b3852;
+          --navy: #1c3560;
+          --navy-2: #16294d;
+          --accent: #5ea6e6;
+          --accent-soft: #1b2f4e;
+          --good: #4cc483;
+          --good-soft: #17372a;
+          --warn: #e8a94e;
+          --warn-soft: #3d2d12;
+          --wait: #b794dd;
+          --wait-soft: #322348;
+          --idle: #9aa6b8;
+          --idle-soft: #232f47;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      h1, h2, h3, h4 { line-height: 1.2; margin: 0; color: var(--ink); }
+      p { margin: 0; }
+      a { color: var(--accent); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      .site-head {
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+        color: #eef2f9;
+        padding: 40px 0 34px;
+      }
+      .site-head h1 { color: #ffffff; font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -0.01em; }
+      .site-head .role { font-size: clamp(1.05rem, 2.6vw, 1.3rem); color: #c9d8f2; margin-top: 6px; font-weight: 600; }
+      .site-head .cred { color: #9db6dd; font-size: 0.95rem; margin-top: 2px; }
+      .contact-line {
+        margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 22px;
+        font-size: 0.95rem; border-top: 1px solid rgba(255,255,255,0.22); padding-top: 16px;
+      }
+      .contact-line a { color: #a8ccf5; text-decoration: none; word-break: break-all; }
+      .contact-line a:hover, .contact-line a:focus-visible { text-decoration: underline; }
+      .contact-line .lbl { color: #8fa9d1; margin-right: 6px; }
+      .head-intro { margin-top: 18px; max-width: 760px; color: #d7e2f4; font-size: 1.02rem; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 44px 0 8px; }
+      .sec-head { margin-bottom: 22px; }
+      .sec-head h2 { font-size: clamp(1.5rem, 3.4vw, 1.9rem); letter-spacing: -0.01em; }
+      .sec-head p { color: var(--ink-2); margin-top: 8px; max-width: 780px; }
+      .sec-num {
+        display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+      }
+
+      /* ---------- Workflow step flows ---------- */
+      .workflow {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px;
+      }
+      .workflow h3 { font-size: 1.18rem; }
+      .workflow .lede { color: var(--ink-2); margin-top: 6px; max-width: 820px; }
+      .steps { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0; }
+      .steps li {
+        flex: 1 1 160px; position: relative; padding: 0 22px 4px 0; margin-bottom: 14px;
+      }
+      .steps li::after {
+        content: ""; position: absolute; top: 17px; right: 6px; width: 12px; height: 12px;
+        border-top: 2px solid var(--accent); border-right: 2px solid var(--accent);
+        transform: rotate(45deg); opacity: 0.65;
+      }
+      .steps li:last-child::after { display: none; }
+      .step-num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 34px; height: 34px; border-radius: 50%;
+        background: var(--navy); color: #fff; font-weight: 700; font-size: 0.95rem;
+        margin-bottom: 10px;
+      }
+      @media (prefers-color-scheme: dark) { .step-num { background: var(--accent); color: #0b1526; } }
+      .steps h4 { font-size: 0.98rem; margin-bottom: 4px; }
+      .steps p { font-size: 0.9rem; color: var(--ink-2); }
+      .wf-note {
+        margin-top: 8px; background: var(--accent-soft); border-radius: 8px;
+        padding: 12px 16px; font-size: 0.93rem; color: var(--ink-2);
+      }
+      .wf-note strong { color: var(--ink); }
+
+      /* ---------- Command center ---------- */
+      .cc {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 22px; position: relative;
+      }
+      .cc-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 4px; }
+      .cc-top h3 { font-size: 1.15rem; }
+      .sample-tag {
+        display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em;
+        text-transform: uppercase; background: var(--warn-soft); color: var(--warn);
+        border: 1px solid var(--warn); border-radius: 999px; padding: 3px 10px;
+      }
+      .cc-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+      .hint { color: var(--muted); font-size: 0.85rem; margin-top: 14px; }
+      .hint strong { color: var(--ink-2); }
+
+      .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+      .stat {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 16px; text-align: left; width: 100%; font: inherit; color: inherit; cursor: pointer;
+      }
+      .stat:hover, .stat:focus-visible { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+      .stat .big { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+      .stat .cap { font-size: 0.83rem; color: var(--ink-2); margin-top: 2px; }
+
+      .cc-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
+      @media (max-width: 820px) { .cc-grid { grid-template-columns: 1fr; } }
+      .cc-block h4 { font-size: 0.95rem; margin-bottom: 12px; letter-spacing: 0.01em; }
+
+      .queue-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+      @media (max-width: 640px) { .queue-row { grid-template-columns: repeat(2, 1fr); } }
+      .queue-card {
+        border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: left;
+        background: var(--surface); font: inherit; color: inherit; cursor: pointer; width: 100%;
+      }
+      .queue-card:hover, .queue-card:focus-visible { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+      .queue-card .qcount { font-size: 1.5rem; font-weight: 700; }
+      .queue-card .qlabel { font-size: 0.8rem; color: var(--ink-2); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+      .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+      .dot-queued { background: var(--idle); }
+      .dot-progress { background: var(--accent); }
+      .dot-review { background: var(--warn); }
+      .dot-waiting { background: var(--wait); }
+      .dot-done { background: var(--good); }
+
+      .people-list, .decision-list, .feed-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .person, .decision, .feed-item {
+        border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+        padding: 10px 14px; text-align: left; font: inherit; color: inherit; width: 100%;
+      }
+      button.person, button.decision { cursor: pointer; }
+      button.person:hover, button.person:focus-visible,
+      button.decision:hover, button.decision:focus-visible { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+      .person { display: flex; align-items: center; gap: 10px; }
+      .avatar {
+        width: 34px; height: 34px; border-radius: 50%; flex: none;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 0.8rem; background: var(--accent-soft); color: var(--accent);
+      }
+      .avatar.agent { border-radius: 9px; background: var(--wait-soft); color: var(--wait); }
+      .person .who { flex: 1; min-width: 0; }
+      .person .who .nm { font-weight: 600; font-size: 0.92rem; }
+      .person .who .task { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .status { font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+      .status.working { color: var(--accent); }
+      .status.reviewing { color: var(--warn); }
+      .status.waiting { color: var(--wait); }
+      .status.idle { color: var(--idle); }
+      .decision { display: flex; align-items: center; gap: 12px; }
+      .decision .dtext { flex: 1; }
+      .decision .dtext .dt { font-weight: 600; font-size: 0.92rem; }
+      .decision .dtext .ds { font-size: 0.8rem; color: var(--muted); }
+      .age {
+        flex: none; font-size: 0.78rem; font-weight: 700; border-radius: 999px; padding: 4px 10px;
+        background: var(--warn-soft); color: var(--warn);
+      }
+      .age.fresh { background: var(--good-soft); color: var(--good); }
+      .feed-item { font-size: 0.87rem; color: var(--ink-2); }
+      .feed-item .when { color: var(--muted); font-size: 0.78rem; display: block; margin-top: 2px; }
+      .feed-item strong { color: var(--ink); }
+
+      /* ---------- Case studies ---------- */
+      .case {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px; margin-bottom: 20px;
+      }
+      .case h3 { font-size: 1.15rem; }
+      .case .org { color: var(--accent); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+      .par-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 16px; }
+      @media (max-width: 760px) { .par-grid { grid-template-columns: 1fr; } }
+      .par h4 { font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+      .par p { font-size: 0.93rem; color: var(--ink-2); }
+
+      /* ---------- Artifact cards ---------- */
+      .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      @media (max-width: 760px) { .card-grid { grid-template-columns: 1fr; } }
+      .acard {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 22px;
+      }
+      .acard h3 { font-size: 1.08rem; margin-bottom: 6px; }
+      .acard .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+      .persona { border-top: 1px solid var(--line); padding: 12px 0; }
+      .persona:first-of-type { border-top: none; padding-top: 2px; }
+      .persona h4 { font-size: 0.97rem; margin-bottom: 3px; }
+      .persona p { font-size: 0.9rem; color: var(--ink-2); }
+      .mini-steps { list-style: none; counter-reset: ms; margin: 0; padding: 0; }
+      .mini-steps li { position: relative; padding: 8px 0 8px 40px; font-size: 0.92rem; color: var(--ink-2); border-top: 1px solid var(--line); }
+      .mini-steps li:first-child { border-top: none; }
+      .mini-steps li::before {
+        counter-increment: ms; content: counter(ms);
+        position: absolute; left: 0; top: 8px; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.82rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .mini-steps li strong { color: var(--ink); }
+      .lib-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: var(--surface-2); }
+      .lib-card:last-child { margin-bottom: 0; }
+      .lib-card h4 { font-size: 0.97rem; margin-bottom: 4px; }
+      .lib-card p { font-size: 0.88rem; color: var(--ink-2); }
+      .kpi-row { margin-bottom: 16px; }
+      .kpi-row:last-child { margin-bottom: 0; }
+      .kpi-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.92rem; margin-bottom: 6px; }
+      .kpi-top .val { font-weight: 700; font-size: 1.05rem; }
+      .bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+      .bar > span { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+      .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 48px; background: var(--navy-2); color: #c9d8f2; padding: 30px 0 40px; }
+      footer .name { color: #fff; font-weight: 700; font-size: 1.05rem; }
+      footer a { color: #a8ccf5; text-decoration: none; word-break: break-all; }
+      footer a:hover { text-decoration: underline; }
+      footer p { font-size: 0.92rem; margin-top: 4px; }
+
+      /* ---------- Detail panel ---------- */
+      .overlay {
+        position: fixed; inset: 0; background: rgba(8, 15, 30, 0.55);
+        opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 40;
+      }
+      .overlay.open { opacity: 1; pointer-events: auto; }
+      .panel {
+        position: fixed; top: 0; right: 0; height: 100dvh; width: min(430px, 92vw);
+        background: var(--surface); color: var(--ink); z-index: 50;
+        transform: translateX(105%); transition: transform 0.3s ease;
+        box-shadow: -8px 0 32px rgba(0,0,0,0.25); display: flex; flex-direction: column;
+      }
+      .panel.open { transform: translateX(0); }
+      .panel-head {
+        display: flex; align-items: flex-start; gap: 12px; padding: 20px 22px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .panel-head .ptitle { flex: 1; }
+      .panel-head .pkind { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
+      .panel-head h3 { font-size: 1.2rem; margin-top: 4px; }
+      .close-btn {
+        flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink); font-size: 1.25rem; line-height: 1; cursor: pointer;
+      }
+      .close-btn:hover, .close-btn:focus-visible { border-color: var(--accent); outline: none; }
+      .panel-body { padding: 18px 22px 30px; overflow-y: auto; }
+      .panel-body dl { margin: 0; }
+      .panel-body dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 16px; }
+      .panel-body dt:first-child { margin-top: 0; }
+      .panel-body dd { margin: 4px 0 0; font-size: 0.95rem; color: var(--ink-2); }
+      .panel-body .pill {
+        display: inline-block; font-size: 0.78rem; font-weight: 700; border-radius: 999px; padding: 3px 10px;
+        background: var(--accent-soft); color: var(--accent);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .panel, .overlay { transition: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      /* ---------- Print ---------- */
+      @media print {
+        body { background: #fff; color: #000; padding-bottom: 0; font-size: 11.5pt; }
+        .site-head { background: #16305c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        section { padding: 22px 0 4px; }
+        .workflow, .case, .acard, .cc { box-shadow: none; break-inside: avoid; }
+        .panel, .overlay { display: none !important; }
+        .hint { display: none; }
+        a { color: #16305c; text-decoration: none; }
+        footer { background: #fff; color: #333; border-top: 2px solid #16305c; }
+        footer .name { color: #000; }
+        footer a { color: #16305c; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="pf-bar" aria-label="Portfolio">
+      <a href="../index.html" class="pf-brand">Morrow Portfolio</a>
+      <span class="pf-links"><a href="../showcase.html">&larr; Back to Showcase</a><a href="../undrae.html">Undrae Morrow</a><a href="../index.html">Home</a></span>
+    </nav>
+    <style>
+      .pf-bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; background: #0f2447; color: #c9d8f2; padding: 10px 20px; font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 0.92rem; }
+      .pf-bar a { color: #c9d8f2; text-decoration: none; }
+      .pf-bar a:hover { text-decoration: underline; }
+      .pf-brand { font-weight: 700; color: #ffffff; }
+      .pf-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    </style>
+    <header class="site-head">
+      <div class="wrap">
+        <h1>Undrae Morrow</h1>
+        <p class="role">AI Solutions Engineer</p>
+        <p class="cred">SHRM-CP</p>
+        <p class="head-intro">Work samples for AI enablement roles: governed workflow design, an example operations command center, problems solved with AI in real organizations, and the training and adoption materials that help teams use AI well.</p>
+        <div class="contact-line">
+          <span><span class="lbl">Email</span><a href="mailto:umorrow757@gmail.com">umorrow757@gmail.com</a></span>
+          <span><span class="lbl">Portfolio</span><a href="https://umorrow757.github.io/morrow-portfolio/">https://umorrow757.github.io/morrow-portfolio/</a></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <!-- ============ SECTION 1: WORKFLOW SETUPS ============ -->
+      <section id="workflows" aria-labelledby="workflows-h">
+        <div class="sec-head">
+          <span class="sec-num">Section 1</span>
+          <h2 id="workflows-h">Workflow Setups</h2>
+          <p>Three workflows I design and run. Each one puts a person in charge of the decisions, uses AI agents for the volume work, and verifies the result before it counts.</p>
+        </div>
+
+        <article class="workflow">
+          <h3>A. Governed Multi-Agent Build Pipeline</h3>
+          <p class="lede">For build work done by several AI agents at once. The structure keeps parallel work from drifting, duplicating, or shipping unchecked.</p>
+          <ol class="steps">
+            <li>
+              <span class="step-num">1</span>
+              <h4>Define in writing</h4>
+              <p>A person defines the problem, the architecture, and the acceptance criteria before any work starts.</p>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <h4>Build in parallel</h4>
+              <p>AI agents draft and build in parallel workstreams, with one owner per piece of work.</p>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <h4>Independent check</h4>
+              <p>A separate checker who did not do the work reviews it against the acceptance criteria.</p>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <h4>Escalation ladder</h4>
+              <p>Failures retry once, then go to research support, then to senior review. The failure count is tracked per item.</p>
+            </li>
+            <li>
+              <span class="step-num">5</span>
+              <h4>Ship verified work only</h4>
+              <p>Only verified work ships. Decisions are logged before action, so the record can be audited.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="workflow">
+          <h3>B. Change-Detection Operations Workflow</h3>
+          <p class="lede">For keeping trackers and documents accurate without paying for full re-reads or risking edits landing in the wrong place.</p>
+          <ol class="steps">
+            <li>
+              <span class="step-num">1</span>
+              <h4>Compare and list changes</h4>
+              <p>A scheduled pass compares trackers and documents against their last known state and lists only what changed.</p>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <h4>Batch edits by stable key</h4>
+              <p>All edits are batched and addressed by a stable key, such as person plus record, never by row position.</p>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <h4>Exact matching first</h4>
+              <p>Exact deterministic matching runs first. Model judgment is used only where a match is genuinely unclear.</p>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <h4>Verify edited rows</h4>
+              <p>Only the edited rows are read back to verify. Prior values are kept with each edit, so any change can be undone.</p>
+            </li>
+            <li>
+              <span class="step-num">5</span>
+              <h4>Close with a change log</h4>
+              <p>Each pass ends with a short change log: what changed, what was flagged, and what needs a person.</p>
+            </li>
+          </ol>
+          <p class="wf-note"><strong>Purpose:</strong> cut AI usage cost and errors by reading only what changed, matching exactly wherever possible, and verifying every edit.</p>
+        </article>
+
+        <article class="workflow">
+          <h3>C. AI Adoption Pilot Workflow</h3>
+          <p class="lede">For choosing and rolling out an AI platform with a team. Real example: the Sense and Whippy evaluation at LEAD Staffing.</p>
+          <ol class="steps">
+            <li>
+              <span class="step-num">1</span>
+              <h4>Evaluate side by side</h4>
+              <p>Candidate platforms are tested against the same real tasks and the same scoring, with the vendor success team at the table.</p>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <h4>Build the knowledge base</h4>
+              <p>The knowledge base is built from the team's own approved content, not generic material.</p>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <h4>Define best use cases</h4>
+              <p>The best use cases are defined in writing, so the team knows what the tool is for.</p>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <h4>Implement and train in waves</h4>
+              <p>Implementation and hands-on team training run in waves, not one big launch.</p>
+            </li>
+            <li>
+              <span class="step-num">5</span>
+              <h4>Measure and coach</h4>
+              <p>Adoption is measured through usage, task completion, and feedback, with coaching where adoption is weak.</p>
+            </li>
+          </ol>
+        </article>
+      </section>
+
+      <!-- ============ SECTION 2: COMMAND CENTER ============ -->
+      <section id="command-center" aria-labelledby="cc-h">
+        <div class="sec-head">
+          <span class="sec-num">Section 2</span>
+          <h2 id="cc-h">Example Command Center</h2>
+          <p>A small working recreation of the operations dashboards I build to run AI-assisted work: queues by status, people and AI agents at work, decisions waiting on a person, and a live activity record. The company and every number here are fictional.</p>
+        </div>
+
+        <div class="cc" aria-label="Example command center, sample data">
+          <div class="cc-top">
+            <h3>Meridian Services Group, Operations</h3>
+            <span class="sample-tag">Sample data</span>
+          </div>
+          <p class="cc-sub">Fictional company, fictional numbers. Tap any card to see the detail behind it.</p>
+
+          <div class="stat-row">
+            <button class="stat" type="button" data-detail="stat-active">
+              <span class="big">77</span>
+              <span class="cap">Active work items</span>
+            </button>
+            <button class="stat" type="button" data-detail="stat-review">
+              <span class="big">14</span>
+              <span class="cap">In review right now</span>
+            </button>
+            <button class="stat" type="button" data-detail="stat-decisions">
+              <span class="big">3</span>
+              <span class="cap">Decisions waiting on a person</span>
+            </button>
+            <button class="stat" type="button" data-detail="stat-done">
+              <span class="big">46</span>
+              <span class="cap">Verified and done this week</span>
+            </button>
+          </div>
+
+          <div class="cc-grid">
+            <div>
+              <div class="cc-block">
+                <h4>Work queues by status</h4>
+                <div class="queue-row">
+                  <button class="queue-card" type="button" data-detail="q-queued">
+                    <span class="qcount">23</span>
+                    <span class="qlabel"><span class="dot dot-queued"></span>Queued</span>
+                  </button>
+                  <button class="queue-card" type="button" data-detail="q-progress">
+                    <span class="qcount">31</span>
+                    <span class="qlabel"><span class="dot dot-progress"></span>In progress</span>
+                  </button>
+                  <button class="queue-card" type="button" data-detail="q-review">
+                    <span class="qcount">14</span>
+                    <span class="qlabel"><span class="dot dot-review"></span>In review</span>
+                  </button>
+                  <button class="queue-card" type="button" data-detail="q-waiting">
+                    <span class="qcount">9</span>
+                    <span class="qlabel"><span class="dot dot-waiting"></span>Waiting on a person</span>
+                  </button>
+                  <button class="queue-card" type="button" data-detail="q-done">
+                    <span class="qcount">51</span>
+                    <span class="qlabel"><span class="dot dot-done"></span>Done</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="cc-block" style="margin-top:22px;">
+                <h4>Decisions waiting</h4>
+                <ul class="decision-list">
+                  <li>
+                    <button class="decision" type="button" data-detail="d-vendor">
+                      <span class="dtext">
+                        <span class="dt">Approve vendor shortlist for scheduling tool</span>
+                        <span class="ds" style="display:block;">Needs: Operations lead sign-off</span>
+                      </span>
+                      <span class="age">6 days</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="decision" type="button" data-detail="d-policy">
+                      <span class="dtext">
+                        <span class="dt">Confirm updated refund policy wording</span>
+                        <span class="ds" style="display:block;">Needs: Policy owner review</span>
+                      </span>
+                      <span class="age">3 days</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button class="decision" type="button" data-detail="d-hire">
+                      <span class="dtext">
+                        <span class="dt">Choose start date for two new coordinators</span>
+                        <span class="ds" style="display:block;">Needs: Hiring manager pick</span>
+                      </span>
+                      <span class="age fresh">1 day</span>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="cc-block" style="margin-top:22px;">
+                <h4>Recent activity</h4>
+                <ul class="feed-list">
+                  <li class="feed-item"><strong>Checker review passed</strong> for the onboarding checklist draft. It moves to done.<span class="when">12 minutes ago</span></li>
+                  <li class="feed-item"><strong>Change-detection pass</strong> found 7 changed records; 6 edits verified, 1 flagged for a person.<span class="when">48 minutes ago</span></li>
+                  <li class="feed-item"><strong>Decision logged:</strong> weekly report format approved before the send went out.<span class="when">2 hours ago</span></li>
+                  <li class="feed-item"><strong>Escalation:</strong> invoice summary failed its first check, retried once, passed on the second pass.<span class="when">3 hours ago</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cc-block">
+              <h4>People and agents at work</h4>
+              <ul class="people-list">
+                <li>
+                  <button class="person" type="button" data-detail="p-alicia">
+                    <span class="avatar">AR</span>
+                    <span class="who"><span class="nm">Alicia R. (Coordinator)</span><span class="task" style="display:block;">Reviewing schedule updates</span></span>
+                    <span class="status reviewing"><span class="dot dot-review"></span>Reviewing</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="person" type="button" data-detail="p-draft">
+                    <span class="avatar agent">AI</span>
+                    <span class="who"><span class="nm">Drafting agent</span><span class="task" style="display:block;">First drafts of routine replies</span></span>
+                    <span class="status working"><span class="dot dot-progress"></span>Working</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="person" type="button" data-detail="p-marcus">
+                    <span class="avatar">MT</span>
+                    <span class="who"><span class="nm">Marcus T. (Team lead)</span><span class="task" style="display:block;">Approving this week's decisions</span></span>
+                    <span class="status waiting"><span class="dot dot-waiting"></span>Waiting</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="person" type="button" data-detail="p-checker">
+                    <span class="avatar agent">AI</span>
+                    <span class="who"><span class="nm">Checker agent</span><span class="task" style="display:block;">Verifying drafts against criteria</span></span>
+                    <span class="status working"><span class="dot dot-progress"></span>Working</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="person" type="button" data-detail="p-priya">
+                    <span class="avatar">PK</span>
+                    <span class="who"><span class="nm">Priya K. (Specialist)</span><span class="task" style="display:block;">Building next training wave</span></span>
+                    <span class="status working"><span class="dot dot-progress"></span>Working</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="person" type="button" data-detail="p-tracker">
+                    <span class="avatar agent">AI</span>
+                    <span class="who"><span class="nm">Tracking agent</span><span class="task" style="display:block;">Next change pass runs at 4 PM</span></span>
+                    <span class="status idle"><span class="dot dot-queued"></span>Idle</span>
+                  </button>
+                </li>
+              </ul>
+              <p class="hint"><strong>How to read this panel:</strong> people own decisions and reviews. AI agents draft, check, and track. Nothing an agent produces counts as done until a checker or a person verifies it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SECTION 3: PROBLEMS SOLVED ============ -->
+      <section id="problems" aria-labelledby="problems-h">
+        <div class="sec-head">
+          <span class="sec-num">Section 3</span>
+          <h2 id="problems-h">Problems Solved with AI</h2>
+          <p>Four engagements from my own record, each in problem, approach, result form.</p>
+        </div>
+
+        <article class="case">
+          <p class="org">LEAD Staffing</p>
+          <h3>Platform selection and rollout at a staffing firm</h3>
+          <div class="par-grid">
+            <div class="par">
+              <h4>Problem</h4>
+              <p>The firm needed an AI platform for candidate engagement, and the wrong choice would waste budget and stall adoption.</p>
+            </div>
+            <div class="par">
+              <h4>Approach</h4>
+              <p>I led the AI integration. I worked with the customer success coordinator to evaluate Sense and Whippy side by side, built the knowledge base, and developed the workflows and best use cases.</p>
+            </div>
+            <div class="par">
+              <h4>Result</h4>
+              <p>A platform chosen on evidence, implemented, and the team trained on it by the person who built the workflows.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <p class="org">Topgolf</p>
+          <h3>Copilot implementation at a high-growth hospitality company</h3>
+          <div class="par-grid">
+            <div class="par">
+              <h4>Problem</h4>
+              <p>The company grew from 24 venues to 100 venues in 5 years, and teams needed AI tools that fit real work, not a generic rollout.</p>
+            </div>
+            <div class="par">
+              <h4>Approach</h4>
+              <p>I served on the Microsoft Copilot implementation team, helped integrate Copilot, and helped develop workflows for the team.</p>
+            </div>
+            <div class="par">
+              <h4>Result</h4>
+              <p>Copilot in daily use, with workflows shaped around how the team actually works.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <p class="org">Harbor Group</p>
+          <h3>Early Claude adoption at a property management company</h3>
+          <div class="par-grid">
+            <div class="par">
+              <h4>Problem</h4>
+              <p>A company trying a new AI platform needs people who can find where it genuinely helps and where it does not.</p>
+            </div>
+            <div class="par">
+              <h4>Approach</h4>
+              <p>I was on the initial team that received Claude during the company's trial run, and I work with the AI manager and the HR manager to develop best use cases for Claude across the organization.</p>
+            </div>
+            <div class="par">
+              <h4>Result</h4>
+              <p>Use cases developed at organization level, grounded in real work rather than novelty.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <p class="org">Independent practice</p>
+          <h3>A governed AI system for parallel work</h3>
+          <div class="par-grid">
+            <div class="par">
+              <h4>Problem</h4>
+              <p>Dozens of parallel workstreams run with AI help can lose work, duplicate effort, or call things done that were never checked.</p>
+            </div>
+            <div class="par">
+              <h4>Approach</h4>
+              <p>A multi-agent setup where a person defines each job and its acceptance criteria, agents work in parallel, a separate checker reviews, decisions are logged, and live dashboards track every workstream.</p>
+            </div>
+            <div class="par">
+              <h4>Result</h4>
+              <p>Work is tracked end to end, nothing is lost between workstreams, and nothing counts as done until it has been verified.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ SECTION 4: ENABLEMENT ARTIFACTS ============ -->
+      <section id="artifacts" aria-labelledby="artifacts-h">
+        <div class="sec-head">
+          <span class="sec-num">Section 4</span>
+          <h2 id="artifacts-h">Enablement Artifacts</h2>
+          <p>Excerpts from the materials I use to train teams and run adoption: a role-based training outline, an adoption playbook, a workflow library, and the measures I track.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="acard">
+            <h3>Role-Based Training Outline</h3>
+            <p class="sub">Training matched to what each person actually does with AI, in three levels.</p>
+            <div class="persona">
+              <h4>Beginner</h4>
+              <p>What AI is and is not, safe first tasks, how to check output, and when to ask a person.</p>
+            </div>
+            <div class="persona">
+              <h4>Power User</h4>
+              <p>Prompt patterns for daily work, building reusable workflows, quality checks, and sharing what works with the team.</p>
+            </div>
+            <div class="persona">
+              <h4>Builder</h4>
+              <p>Designing governed workflows, writing acceptance criteria, checker review, escalation paths, and measuring results.</p>
+            </div>
+          </article>
+
+          <article class="acard">
+            <h3>Adoption Playbook Excerpt</h3>
+            <p class="sub">The sequence I follow when a team adopts a new AI platform.</p>
+            <ol class="mini-steps">
+              <li><strong>Readiness assessment.</strong> Confirm the work, the content, and the people are ready for a pilot.</li>
+              <li><strong>Pilot.</strong> Run with a defined group and defined use cases, scored against real tasks.</li>
+              <li><strong>Enablement waves.</strong> Roll out training by role, in waves, with hands-on practice.</li>
+              <li><strong>Measure and coach.</strong> Track the KPIs, then coach where the numbers show weak adoption.</li>
+              <li><strong>Scale.</strong> Expand only what the measures support.</li>
+            </ol>
+          </article>
+
+          <article class="acard">
+            <h3>Prompt and Workflow Library, Sample</h3>
+            <p class="sub">Three reusable workflow cards from the library teams draw on.</p>
+            <div class="lib-card">
+              <h4>Change-Detection Pass</h4>
+              <p>Read only what changed, batch edits by stable key, verify the edited rows, and report a change log.</p>
+            </div>
+            <div class="lib-card">
+              <h4>Governed Build</h4>
+              <p>Define criteria, build in parallel, run an independent check, follow the escalation ladder, and ship verified work only.</p>
+            </div>
+            <div class="lib-card">
+              <h4>Pilot Scorecard</h4>
+              <p>Run candidate platforms on the same tasks, score together, and decide on evidence.</p>
+            </div>
+          </article>
+
+          <article class="acard">
+            <h3>Adoption KPI Panel</h3>
+            <div class="tags">
+              <span class="sample-tag">Illustrative</span>
+              <span class="sample-tag">Sample data</span>
+            </div>
+            <p class="sub">The three measures I watch first during an adoption rollout. Figures below are illustrative examples, not results from any employer.</p>
+            <div class="kpi-row">
+              <div class="kpi-top"><span>Task completion rate</span><span class="val">87%</span></div>
+              <div class="bar"><span style="width:87%"></span></div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-top"><span>Routing accuracy</span><span class="val">93%</span></div>
+              <div class="bar"><span style="width:93%"></span></div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-top"><span>Review pass rate</span><span class="val">91%</span></div>
+              <div class="bar"><span style="width:91%"></span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="name">Undrae Morrow, AI Solutions Engineer, SHRM-CP</p>
+        <p>Email: <a href="mailto:umorrow757@gmail.com">umorrow757@gmail.com</a></p>
+        <p>Portfolio: <a href="https://umorrow757.github.io/morrow-portfolio/">https://umorrow757.github.io/morrow-portfolio/</a></p>
+      </div>
+    </footer>
+
+    <!-- Detail panel -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" aria-hidden="true">
+      <div class="panel-head">
+        <div class="ptitle">
+          <span class="pkind" id="panel-kind">Detail</span>
+          <h3 id="panel-title">Detail</h3>
+        </div>
+        <button class="close-btn" id="panel-close" type="button" aria-label="Close detail panel">&times;</button>
+      </div>
+      <div class="panel-body" id="panel-body"></div>
+    </aside>
+
+    <script>
+      (function () {
+        var DETAILS = {
+          "stat-active": {
+            kind: "Headline count, Sample data",
+            title: "77 active work items",
+            rows: [
+              ["What this counts", "Every open item across the queues: 23 queued, 31 in progress, 14 in review, and 9 waiting on a person. Done items are excluded."],
+              ["Why it matters", "One number for total load. If it climbs week over week, the team is taking on work faster than it finishes."],
+              ["Who acts", "The operations lead reviews this count every morning and rebalances queues when one status swells."]
+            ]
+          },
+          "stat-review": {
+            kind: "Headline count, Sample data",
+            title: "14 items in review",
+            rows: [
+              ["What this counts", "Work that is finished by its owner and now sits with a checker who did not do the work."],
+              ["The rule", "Nothing leaves review on the word of the person or agent who produced it. The checker compares it against the acceptance criteria written at the start."],
+              ["If it stalls", "Items in review longer than two days are flagged in the daily change log."]
+            ]
+          },
+          "stat-decisions": {
+            kind: "Headline count, Sample data",
+            title: "3 decisions waiting on a person",
+            rows: [
+              ["What this counts", "Choices only a person can make: approvals, policy calls, and picks between options an agent prepared."],
+              ["Why it is separate", "Agents can draft and check, but decisions stay with people. Keeping them in their own count stops them hiding inside general queues."],
+              ["Oldest waiting", "6 days, the vendor shortlist below."]
+            ]
+          },
+          "stat-done": {
+            kind: "Headline count, Sample data",
+            title: "46 verified and done this week",
+            rows: [
+              ["What counts as done", "Work that passed its check against the acceptance criteria. Drafts and unchecked output never count."],
+              ["The record", "Each done item carries its decision log entry and, for edits, the prior values, so the work can be audited or undone."]
+            ]
+          },
+          "q-queued": {
+            kind: "Queue, Sample data",
+            title: "Queued: 23 items",
+            rows: [
+              ["What is here", "Defined work that has not started. Each item already has an owner and written acceptance criteria."],
+              ["Examples", "Weekly report assembly, new-starter account setup, supplier price check."],
+              ["Next step", "Owners pull from the top of the queue as capacity opens."]
+            ]
+          },
+          "q-progress": {
+            kind: "Queue, Sample data",
+            title: "In progress: 31 items",
+            rows: [
+              ["What is here", "Work actively being drafted or built, split between people and AI agents, one owner per item."],
+              ["Watch-out", "The largest queue. If it grows while done stays flat, work is starting faster than it is finishing."]
+            ]
+          },
+          "q-review": {
+            kind: "Queue, Sample data",
+            title: "In review: 14 items",
+            rows: [
+              ["What is here", "Finished drafts waiting on an independent checker."],
+              ["Pass mark", "The checker grades against the acceptance criteria only, not personal preference."],
+              ["Failure path", "Retry once, then research support, then senior review. Failures are counted per item."]
+            ]
+          },
+          "q-waiting": {
+            kind: "Queue, Sample data",
+            title: "Waiting on a person: 9 items",
+            rows: [
+              ["What is here", "Work that cannot move until a person answers, approves, or supplies something."],
+              ["Why track it", "This queue shows where AI speed stops helping. The fix is a decision, not more drafting."]
+            ]
+          },
+          "q-done": {
+            kind: "Queue, Sample data",
+            title: "Done: 51 items",
+            rows: [
+              ["What is here", "Verified work, shipped or filed, with its decision logged before the action was taken."],
+              ["Audit", "Any item can be traced back to its criteria, its checker, and its change history."]
+            ]
+          },
+          "d-vendor": {
+            kind: "Decision waiting, Sample data",
+            title: "Approve vendor shortlist for scheduling tool",
+            rows: [
+              ["Waiting on", "Operations lead sign-off."],
+              ["Age", "6 days. The oldest open decision, so it leads the list."],
+              ["Prepared work", "Three candidate tools were run against the same scheduling tasks and scored on the same sheet. The shortlist and scores are attached to the item."],
+              ["What happens next", "Once approved, the pilot workflow starts: knowledge base build, defined use cases, then a training wave."]
+            ]
+          },
+          "d-policy": {
+            kind: "Decision waiting, Sample data",
+            title: "Confirm updated refund policy wording",
+            rows: [
+              ["Waiting on", "Policy owner review."],
+              ["Age", "3 days."],
+              ["Prepared work", "The drafting agent produced the revised wording from the approved policy document. The checker confirmed it matches the source, but wording changes still need the policy owner's sign-off before use."]
+            ]
+          },
+          "d-hire": {
+            kind: "Decision waiting, Sample data",
+            title: "Choose start date for two new coordinators",
+            rows: [
+              ["Waiting on", "Hiring manager pick between two proposed dates."],
+              ["Age", "1 day."],
+              ["Prepared work", "Onboarding checklists for both dates are already drafted, so either pick starts without delay."]
+            ]
+          },
+          "p-alicia": {
+            kind: "Person at work, Sample data",
+            title: "Alicia R., Coordinator",
+            rows: [
+              ["Status", "Reviewing"],
+              ["Current work", "Checking schedule updates drafted by an agent against the published rota."],
+              ["Role in the system", "People review the work that affects other people. Alicia's approvals are logged with her name and the time."]
+            ]
+          },
+          "p-draft": {
+            kind: "AI agent at work, Sample data",
+            title: "Drafting agent",
+            rows: [
+              ["Status", "Working"],
+              ["Current work", "First drafts of routine replies, built from the team's approved content."],
+              ["Limits", "It drafts only. Every draft goes to the checker agent, and anything sensitive goes to a person before it is sent."]
+            ]
+          },
+          "p-marcus": {
+            kind: "Person at work, Sample data",
+            title: "Marcus T., Team lead",
+            rows: [
+              ["Status", "Waiting"],
+              ["Current work", "His approval queue holds the vendor shortlist decision, open for 6 days."],
+              ["Why he shows as waiting", "The panel reflects the state of his queue, not his effort. His sign-off is the blocker, so the dashboard says so plainly."]
+            ]
+          },
+          "p-checker": {
+            kind: "AI agent at work, Sample data",
+            title: "Checker agent",
+            rows: [
+              ["Status", "Working"],
+              ["Current work", "Verifying drafts against the acceptance criteria written for each job."],
+              ["The rule it enforces", "The checker never reviews its own output. Work it fails goes back with the reason recorded, and the failure count follows the item."]
+            ]
+          },
+          "p-priya": {
+            kind: "Person at work, Sample data",
+            title: "Priya K., Specialist",
+            rows: [
+              ["Status", "Working"],
+              ["Current work", "Building the next role-based training wave from the questions the last group asked most."],
+              ["Why it matters", "Training content comes from real use, so each wave answers the problems the team actually hit."]
+            ]
+          },
+          "p-tracker": {
+            kind: "AI agent at work, Sample data",
+            title: "Tracking agent",
+            rows: [
+              ["Status", "Idle until the next scheduled pass at 4 PM."],
+              ["Current work", "Runs the change-detection pass: compares trackers to their last known state, lists only what changed, and batches the edits by stable key."],
+              ["Why idle is fine", "It runs on a schedule instead of watching constantly, which keeps AI usage cost down."]
+            ]
+          }
+        };
+
+        var panel = document.getElementById("panel");
+        var overlay = document.getElementById("overlay");
+        var panelKind = document.getElementById("panel-kind");
+        var panelTitle = document.getElementById("panel-title");
+        var panelBody = document.getElementById("panel-body");
+        var closeBtn = document.getElementById("panel-close");
+        var lastTrigger = null;
+
+        function openPanel(key, trigger) {
+          var d = DETAILS[key];
+          if (!d) return;
+          lastTrigger = trigger || null;
+          panelKind.textContent = d.kind;
+          panelTitle.textContent = d.title;
+          var html = "<dl>";
+          for (var i = 0; i < d.rows.length; i++) {
+            html += "<dt>" + d.rows[i][0] + "</dt><dd>" + d.rows[i][1] + "</dd>";
+          }
+          html += "</dl>";
+          panelBody.innerHTML = html;
+          panel.classList.add("open");
+          overlay.classList.add("open");
+          panel.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          closeBtn.focus();
+        }
+
+        function closePanel() {
+          panel.classList.remove("open");
+          overlay.classList.remove("open");
+          panel.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          if (lastTrigger) lastTrigger.focus();
+        }
+
+        var triggers = document.querySelectorAll("[data-detail]");
+        for (var i = 0; i < triggers.length; i++) {
+          triggers[i].addEventListener("click", function () {
+            openPanel(this.getAttribute("data-detail"), this);
+          });
+        }
+        closeBtn.addEventListener("click", closePanel);
+        overlay.addEventListener("click", closePanel);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && panel.classList.contains("open")) closePanel();
+        });
+      })();
+    </script>
+  </body>
+</html>
